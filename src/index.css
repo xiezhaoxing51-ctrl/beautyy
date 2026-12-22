@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: "Plus Jakarta Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: #0b0d14;
+    color: #f8fafc;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-nums {
+  font-family: "JetBrains Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom thin dark scrollbar for studio panel */
+.studio-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.studio-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 9999px;
+}
+
+.studio-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.45);
+}
+
+/* Pointy-top hexagon clip path */
+.hex-clip {
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+}
+
+/* Subtle dot-matrix texture for center hub (matches reference image 1) */
+.hex-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.5px, transparent 1.5px);
+  background-size: 7px 7px;
+}
+
+@keyframes hub-breathe {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px var(--hex-glow, rgba(255, 77, 148, 0.55)));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px var(--hex-glow, rgba(255, 77, 148, 0.9)));
+  }
+}
+
+@keyframes spark-float {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-6px) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.animate-hub-breathe {
+  animation: hub-breathe 3.2s ease-in-out infinite;
+}
+
+.animate-spark {
+  animation: spark-float 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-hub-breathe,
+  .animate-spark {
+    animation: none;
+  }
+}

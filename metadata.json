@@ -1,0 +1,6 @@
+{
+  "name": "HexDesk 蜂窝桌面美化",
+  "description": "集蜂窝图标收纳、点击折叠动画、自定义图标与 Windows 任务栏透明化于一体的桌面美化工作台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
